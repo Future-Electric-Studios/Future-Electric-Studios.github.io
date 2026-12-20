@@ -9,17 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #05060c;
-            --surface: #0d101d;
-            --surface-2: #14192d;
-            --border: rgba(255, 255, 255, 0.11);
-            --blue: #007aff;
-            --cyan: #00f0ff;
-            --violet: #7b2cbf;
-            --lime: #b8ff00;
-            --pink: #ff2e63;
-            --text: #f4f7ff;
-            --muted: #8f9bb3;
+            --bg: #0c0d10;
+            --surface: #14161b;
+            --surface-2: #1b1e25;
+            --border: #272b35;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text: #eef0f4;
+            --muted: #98a0b0;
             --mono: 'JetBrains Mono', monospace;
         }
 
@@ -42,83 +39,27 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Animated color orbs floating in the background */
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(110px);
-            opacity: 0.28;
-            will-change: transform;
-        }
-
-        .orb-1 {
-            width: 520px;
-            height: 520px;
-            background: var(--blue);
-            top: -120px;
-            left: -100px;
-            animation: drift1 16s ease-in-out infinite alternate;
-        }
-
-        .orb-2 {
-            width: 460px;
-            height: 460px;
-            background: var(--violet);
-            bottom: 10%;
-            right: -120px;
-            animation: drift2 19s ease-in-out infinite alternate;
-        }
-
-        .orb-3 {
-            width: 360px;
-            height: 360px;
-            background: var(--cyan);
-            top: 45%;
-            left: 35%;
-            opacity: 0.14;
-            animation: drift1 22s ease-in-out infinite alternate-reverse;
-        }
-
-        @keyframes drift1 {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(80px, 60px) scale(1.12); }
-        }
-
-        @keyframes drift2 {
-            0% { transform: translate(0, 0) scale(1.05); }
-            100% { transform: translate(-90px, -50px) scale(0.95); }
-        }
-
-        /* Top Scroll Progress Bar */
+        /* Solid top scroll bar */
         .scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
             height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, var(--blue), var(--cyan), var(--lime));
+            background: var(--accent);
             z-index: 1200;
-            box-shadow: 0 0 12px var(--cyan);
         }
 
-        /* Navbar — Kept exact logo font & links */
+        /* Navbar — exact logo font & links kept */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            height: 66px;
+            height: 64px;
             padding: 0 clamp(20px, 5vw, 56px);
-            background: rgba(5, 6, 12, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: rgba(12, 13, 16, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
             z-index: 1000;
             display: flex;
@@ -136,22 +77,19 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            transition: transform 0.25s ease;
         }
 
-        .logo-dot {
-            width: 10px;
-            height: 10px;
-            background: var(--cyan);
-            border-radius: 2px;
+        .logo-mark {
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
             display: inline-block;
-            box-shadow: 0 0 12px var(--cyan);
-            animation: spinSquare 6s linear infinite;
+            animation: slowTurn 9s linear infinite;
         }
 
-        @keyframes spinSquare {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @keyframes slowTurn {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .nav-links {
@@ -165,27 +103,26 @@
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 600;
-            transition: color 0.2s, text-shadow 0.2s;
+            transition: color 0.15s;
         }
 
         .nav-links a:hover {
-            color: var(--cyan);
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+            color: var(--text);
         }
 
-        /* HERO SECTION */
+        /* HERO */
         .hero {
             position: relative;
             z-index: 2;
-            min-height: 100vh;
-            padding: 130px clamp(20px, 6vw, 80px) 70px;
+            min-height: 94vh;
+            padding: 124px clamp(20px, 6vw, 80px) 64px;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            align-items: center;
             overflow: hidden;
+            border-bottom: 1px solid var(--border);
         }
 
-        /* Giant moving watermark logo behind hero */
+        /* Scroll-linked watermark */
         .hero-bg-logo {
             position: absolute;
             top: 50%;
@@ -193,9 +130,9 @@
             transform: translate(-50%, -50%);
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(6rem, 20vw, 18rem);
+            font-size: clamp(6rem, 19vw, 17rem);
             color: transparent;
-            -webkit-text-stroke: 1px rgba(0, 240, 255, 0.14);
+            -webkit-text-stroke: 1px #1d212b;
             white-space: nowrap;
             pointer-events: none;
             z-index: 0;
@@ -205,7 +142,7 @@
         .hero-layout {
             position: relative;
             z-index: 2;
-            max-width: 1260px;
+            max-width: 1240px;
             margin: 0 auto;
             width: 100%;
             display: grid;
@@ -214,189 +151,154 @@
             align-items: center;
         }
 
-        .badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+        .kicker-line {
             font-family: var(--mono);
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--lime);
-            background: rgba(184, 255, 0, 0.08);
-            border: 1px solid rgba(184, 255, 0, 0.3);
-            padding: 6px 14px;
-            border-radius: 99px;
-            margin-bottom: 24px;
-            letter-spacing: 0.05em;
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
         }
 
         .hero h1 {
-            font-size: clamp(2.8rem, 7vw, 6rem);
+            font-size: clamp(2.6rem, 6.4vw, 5.4rem);
             font-weight: 900;
-            line-height: 0.96;
-            letter-spacing: -0.04em;
+            line-height: 1.02;
+            letter-spacing: -0.035em;
             margin: 0 0 22px 0;
         }
 
-        .grad-cyan {
-            background: linear-gradient(90deg, var(--blue), var(--cyan));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .grad-lime {
-            background: linear-gradient(90deg, var(--lime), var(--cyan));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        .hero h1 .solid-blue {
+            color: var(--accent);
         }
 
         .hero p {
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             color: var(--muted);
             max-width: 540px;
-            margin: 0 0 32px 0;
+            margin: 0 0 30px 0;
         }
 
         .btn-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 14px 28px;
-            border-radius: 8px;
+            padding: 13px 24px;
+            border-radius: 6px;
             font-weight: 700;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             text-decoration: none;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
-            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.15s;
         }
 
-        .btn-blue {
-            background: var(--blue);
+        .btn-solid {
+            background: var(--accent);
             color: #fff;
-            box-shadow: 0 8px 28px rgba(0, 122, 255, 0.35);
         }
 
-        .btn-blue:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 12px 34px rgba(0, 240, 255, 0.45);
+        .btn-solid:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
         }
 
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.04);
+        .btn-border {
+            background: var(--surface);
             color: var(--text);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid var(--border);
         }
 
-        .btn-outline:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
-            transform: translateY(-3px);
+        .btn-border:hover {
+            border-color: #4b5568;
+            transform: translateY(-1px);
         }
 
-        /* 3D Moving Studio Emblem Card on the right of Hero */
+        /* Scroll-tilting emblem card (flat border, no glow) */
         .kinetic-card {
-            position: relative;
-            background: linear-gradient(145deg, rgba(20, 25, 45, 0.9), rgba(8, 10, 20, 0.95));
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            border-radius: 18px;
-            padding: 44px 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 28px;
             text-align: center;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 122, 255, 0.1);
             transform-style: preserve-3d;
             will-change: transform;
         }
 
-        .emblem-ring {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 24px;
-            border-radius: 26px;
-            background: linear-gradient(135deg, var(--blue), var(--violet), var(--cyan));
-            padding: 3px;
-            animation: floatCard 4.5s ease-in-out infinite;
-            box-shadow: 0 0 36px rgba(0, 240, 255, 0.35);
-        }
-
-        .emblem-inner {
-            width: 100%;
-            height: 100%;
-            background: #070912;
-            border-radius: 23px;
+        .emblem-box {
+            width: 116px;
+            height: 116px;
+            margin: 0 auto 22px;
+            border-radius: 16px;
+            background: var(--surface-2);
+            border: 2px solid var(--accent);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 2.3rem;
-            color: var(--cyan);
-            letter-spacing: -2px;
+            font-size: 2rem;
+            color: var(--text);
+            animation: gentleBob 5s ease-in-out infinite;
         }
 
-        @keyframes floatCard {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(3deg); }
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
         }
 
         .kinetic-card .mini-label {
             font-family: var(--mono);
             font-size: 0.72rem;
-            color: var(--lime);
-            letter-spacing: 0.1em;
+            color: var(--muted);
+            letter-spacing: 0.08em;
         }
 
         .kinetic-card h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             margin: 8px 0 0 0;
         }
 
-        /* DUAL ANGLED MARQUEE */
+        /* DUAL SCROLL-SCRUB MARQUEES (solid bands) */
         .marquee-wrap {
             position: relative;
             z-index: 3;
             overflow: hidden;
-            padding: 30px 0;
-            margin: 20px 0 40px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
         }
 
         .marquee-strip {
             display: flex;
-            gap: 44px;
+            gap: 40px;
             white-space: nowrap;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-            padding: 14px 0;
+            font-size: clamp(1rem, 2vw, 1.55rem);
+            padding: 12px 0;
             will-change: transform;
         }
 
         .strip-1 {
-            background: var(--blue);
+            background: var(--accent);
             color: #fff;
-            transform: rotate(-1.5deg);
-            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.28);
+            transform: rotate(-1deg);
         }
 
         .strip-2 {
-            background: var(--surface-2);
-            color: var(--lime);
+            background: var(--surface);
+            color: var(--muted);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
-            transform: rotate(1.2deg);
+            transform: rotate(0.8deg);
             margin-top: 8px;
         }
 
-        /* =========================================================
-           PINNED VIDEO-SCRUB SCROLL TIMELINE (300vh sticky scene)
-           ========================================================= */
+        /* PINNED VIDEO-STYLE SCROLL TIMELINE */
         .video-scroll-zone {
             position: relative;
             height: 300vh;
@@ -410,29 +312,25 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            padding: 80px clamp(20px, 6vw, 80px) 40px;
+            padding: 76px clamp(20px, 6vw, 72px) 36px;
         }
 
         .stage-frame {
             position: relative;
             width: 100%;
-            max-width: 1200px;
-            height: min(72vh, 580px);
-            border-radius: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(11, 14, 26, 0.85);
-            backdrop-filter: blur(18px);
+            max-width: 1180px;
+            height: min(72vh, 560px);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
             overflow: hidden;
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
         }
 
-        /* Top scene indicator bar */
         .stage-hud {
             position: absolute;
-            top: 22px;
-            left: 28px;
-            right: 28px;
+            top: 20px;
+            left: 26px;
+            right: 26px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -443,125 +341,117 @@
         }
 
         .stage-bar-track {
-            width: 160px;
+            width: 150px;
             height: 4px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 4px;
+            background: var(--surface-2);
+            border-radius: 2px;
             overflow: hidden;
         }
 
         .stage-bar-fill {
             height: 100%;
             width: 33%;
-            background: linear-gradient(90deg, var(--cyan), var(--lime));
-            transition: width 0.25s ease;
+            background: var(--accent);
+            transition: width 0.2s ease;
         }
 
-        /* Individual Slides inside the pinned frame */
         .scene {
             position: absolute;
             inset: 0;
-            padding: 86px clamp(24px, 5vw, 64px) 54px;
+            padding: 82px clamp(24px, 5vw, 60px) 48px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             opacity: 0;
-            transform: translateY(40px) scale(0.96);
-            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(28px);
+            transition: opacity 0.45s ease, transform 0.5s ease;
             pointer-events: none;
         }
 
         .scene.active {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
             pointer-events: auto;
         }
 
-        .scene-1 { background: radial-gradient(circle at 85% 20%, rgba(0, 122, 255, 0.28), transparent 55%); }
-        .scene-2 { background: radial-gradient(circle at 85% 80%, rgba(184, 255, 0, 0.18), transparent 55%); }
-        .scene-3 { background: radial-gradient(circle at 20% 25%, rgba(255, 46, 99, 0.24), transparent 55%); }
-
         .scene-kicker {
             font-family: var(--mono);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
-            margin-bottom: 14px;
+            color: #60a5fa;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
         }
 
-        .scene-1 .scene-kicker { color: var(--cyan); }
-        .scene-2 .scene-kicker { color: var(--lime); }
-        .scene-3 .scene-kicker { color: #ff6b93; }
-
         .scene h2 {
-            font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+            font-size: clamp(2rem, 4.8vw, 4rem);
             font-weight: 900;
-            line-height: 1.02;
+            line-height: 1.04;
             letter-spacing: -0.03em;
-            margin: 0 0 18px 0;
-            max-width: 780px;
+            margin: 0 0 16px 0;
+            max-width: 760px;
         }
 
         .scene p {
-            font-size: 1.12rem;
-            color: #c5d0e6;
-            max-width: 600px;
-            margin: 0 0 28px 0;
+            font-size: 1.08rem;
+            color: var(--muted);
+            max-width: 580px;
+            margin: 0 0 24px 0;
         }
 
         .chip-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .chip {
             font-family: var(--mono);
-            font-size: 0.78rem;
-            padding: 8px 14px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.76rem;
+            padding: 7px 12px;
+            border-radius: 4px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
             color: var(--text);
         }
 
-        /* WHY US — STAGGERED BENTO STRIP */
+        /* STAGGERED BENTO */
         .section {
             position: relative;
             z-index: 2;
-            max-width: 1240px;
+            max-width: 1220px;
             margin: 0 auto;
-            padding: clamp(70px, 10vw, 120px) clamp(20px, 5vw, 60px);
+            padding: clamp(68px, 9vw, 112px) clamp(20px, 5vw, 60px);
         }
 
         .section-heading {
-            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            font-size: clamp(1.9rem, 4vw, 3.2rem);
             font-weight: 900;
             letter-spacing: -0.03em;
-            margin: 0 0 14px 0;
+            margin: 0 0 12px 0;
         }
 
         .section-sub {
             color: var(--muted);
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             max-width: 560px;
-            margin: 0 0 48px 0;
+            margin: 0 0 42px 0;
         }
 
         .bento {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
-            gap: 20px;
+            gap: 18px;
         }
 
         .b-card {
-            background: rgba(13, 16, 29, 0.85);
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 34px;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+            border-radius: 10px;
+            padding: 30px;
             opacity: 0;
-            transform: translateY(36px);
+            transform: translateY(28px);
+            transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s;
         }
 
         .b-card.visible {
@@ -570,8 +460,7 @@
         }
 
         .b-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--cyan);
+            border-color: #454d5e;
         }
 
         .b-wide { grid-column: span 7; }
@@ -579,21 +468,19 @@
         .b-third { grid-column: span 4; }
 
         .b-card h3 {
-            font-size: 1.5rem;
-            margin: 0 0 10px 0;
+            font-size: 1.35rem;
+            margin: 0 0 8px 0;
             letter-spacing: -0.02em;
         }
 
         .b-card p {
             color: var(--muted);
             margin: 0;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
         }
 
-        .b-accent-blue { border-top: 3px solid var(--blue); }
-        .b-accent-lime { border-top: 3px solid var(--lime); }
-        .b-accent-pink { border-top: 3px solid var(--pink); }
-        .b-accent-cyan { border-top: 3px solid var(--cyan); }
+        .b-top-blue { border-top: 3px solid var(--accent); }
+        .b-top-slate { border-top: 3px solid #64748b; }
 
         /* ROBLOX LIVE ROSTER */
         .roster-wrap {
@@ -604,44 +491,42 @@
         }
 
         .roblox-box {
-            background: rgba(13, 16, 29, 0.92);
-            border: 1px solid rgba(0, 240, 255, 0.25);
-            border-radius: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
         }
 
         .roblox-top {
-            padding: 14px 18px;
+            padding: 13px 18px;
             background: var(--surface-2);
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-family: var(--mono);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
         }
 
         .roblox-search-pad {
-            padding: 14px 18px;
+            padding: 13px 18px;
             border-bottom: 1px solid var(--border);
         }
 
         .roblox-search {
             width: 100%;
-            padding: 11px 14px;
-            border-radius: 8px;
+            padding: 10px 13px;
+            border-radius: 6px;
             border: 1px solid var(--border);
-            background: #070912;
+            background: var(--bg);
             color: var(--text);
             font-family: inherit;
             font-size: 0.9rem;
             outline: none;
-            transition: border-color 0.2s;
         }
 
         .roblox-search:focus {
-            border-color: var(--cyan);
+            border-color: var(--accent);
         }
 
         .roblox-list {
@@ -651,19 +536,18 @@
         }
 
         .roblox-list::-webkit-scrollbar { width: 6px; }
-        .roblox-list::-webkit-scrollbar-thumb { background: #263052; border-radius: 8px; }
+        .roblox-list::-webkit-scrollbar-thumb { background: #2c313d; border-radius: 6px; }
 
         .member-row {
             display: flex;
             align-items: center;
             padding: 8px 10px;
-            border-radius: 8px;
+            border-radius: 6px;
             margin-bottom: 4px;
-            transition: background 0.18s;
         }
 
         .member-row:hover {
-            background: rgba(0, 240, 255, 0.08);
+            background: var(--surface-2);
         }
 
         .member-avatar {
@@ -671,8 +555,8 @@
             height: 38px;
             border-radius: 50%;
             margin-right: 12px;
-            border: 1px solid var(--cyan);
-            background: #1a2035;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
             flex-shrink: 0;
         }
 
@@ -700,11 +584,11 @@
         .member-rank {
             font-family: var(--mono);
             font-size: 0.7rem;
-            color: var(--lime);
-            background: rgba(184, 255, 0, 0.1);
-            border: 1px solid rgba(184, 255, 0, 0.35);
+            color: #93c5fd;
+            background: rgba(37, 99, 235, 0.16);
+            border: 1px solid rgba(37, 99, 235, 0.35);
             padding: 3px 8px;
-            border-radius: 6px;
+            border-radius: 4px;
             margin-left: 8px;
             white-space: nowrap;
         }
@@ -723,12 +607,12 @@
             position: relative;
             z-index: 2;
             border-top: 1px solid var(--border);
-            background: #04050a;
-            padding: 46px clamp(20px, 5vw, 60px);
+            background: #090a0d;
+            padding: 44px clamp(20px, 5vw, 60px);
         }
 
         .footer-inner {
-            max-width: 1240px;
+            max-width: 1220px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
@@ -738,12 +622,11 @@
         }
 
         .footer-copy {
-            color: #6c7794;
+            color: #6b7280;
             font-size: 0.82rem;
             margin: 6px 0 0 0;
         }
 
-        /* Responsive */
         @media (max-width: 920px) {
             .hero-layout,
             .roster-wrap {
@@ -765,7 +648,7 @@
                 gap: 8px;
             }
             .hero {
-                padding-top: 120px;
+                padding-top: 118px;
             }
             .stage-frame {
                 height: 76vh;
@@ -775,18 +658,12 @@
 </head>
 <body>
 
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-
     <div class="scroll-progress" id="scroll-progress"></div>
 
-    <!-- Navbar (Kept exact logo & links) -->
+    <!-- Kept exact top logo & links -->
     <nav>
         <a href="#" class="logo">
-            <span class="logo-dot"></span>
+            <span class="logo-mark"></span>
             FUTURE ELECTRIC STUDIOS
         </a>
         <div class="nav-links">
@@ -802,27 +679,24 @@
 
         <div class="hero-layout">
             <div>
-                <div class="badge-pill">⚡ APPS &bull; WEBSITES &bull; ROBLOX GAMES</div>
+                <div class="kicker-line">Apps &bull; Websites &bull; Roblox Games</div>
                 <h1>
-                    We build stuff<br>
-                    that <span class="grad-cyan">actually</span><br>
-                    <span class="grad-lime">hits hard.</span>
+                    Apps, sites, and<br>
+                    <span class="solid-blue">Roblox games</span> built<br>
+                    for your team.
                 </h1>
                 <p>
-                    Future Electric Studios makes fast websites, custom apps, and playable Roblox games — built directly for you without heavy templates or slow bloat.
+                    Future Electric Studios makes custom websites, small apps, and playable Roblox experiences without heavy templates or extra filler.
                 </p>
                 <div class="btn-row">
-                    <a href="/projects" class="btn btn-blue">Explore Projects</a>
-                    <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-outline">Join our RBLX Group</a>
+                    <a href="/projects" class="btn btn-solid">Products</a>
+                    <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-border">Join our RBLX Group</a>
                 </div>
             </div>
 
-            <!-- Scroll-tilting 3D Logo Card -->
             <div class="kinetic-card" id="kinetic-card">
-                <div class="emblem-ring">
-                    <div class="emblem-inner">FES</div>
-                </div>
-                <span class="mini-label">SCROLL TO PLAY &darr;</span>
+                <div class="emblem-box">FES</div>
+                <span class="mini-label">SCROLL TO SCRUB &darr;</span>
                 <h3>FUTURE ELECTRIC STUDIOS</h3>
             </div>
         </div>
@@ -831,22 +705,22 @@
     <!-- DUAL SCROLL-SCRUB MARQUEES -->
     <div class="marquee-wrap" aria-hidden="true">
         <div class="marquee-strip strip-1" id="marquee-1">
-            <span>ROBLOX GAMES</span><span>★</span>
-            <span>CUSTOM WEBSITES</span><span>★</span>
-            <span>LIGHTWEIGHT APPS</span><span>★</span>
-            <span>OPEN SOURCE</span><span>★</span>
-            <span>ROBLOX GAMES</span><span>★</span>
-            <span>CUSTOM WEBSITES</span><span>★</span>
-            <span>LIGHTWEIGHT APPS</span>
+            <span>ROBLOX GAMES</span><span>/</span>
+            <span>WEBSITES</span><span>/</span>
+            <span>CUSTOM APPS</span><span>/</span>
+            <span>OPEN SOURCE</span><span>/</span>
+            <span>ROBLOX GAMES</span><span>/</span>
+            <span>WEBSITES</span><span>/</span>
+            <span>CUSTOM APPS</span>
         </div>
         <div class="marquee-strip strip-2" id="marquee-2">
-            <span>BUILT FOR SPEED</span><span>//</span>
-            <span>ZERO BLOAT</span><span>//</span>
-            <span>REAL CODE</span><span>//</span>
-            <span>SOURCEFORGE RELEASES</span><span>//</span>
-            <span>BUILT FOR SPEED</span><span>//</span>
-            <span>ZERO BLOAT</span><span>//</span>
-            <span>REAL CODE</span>
+            <span>SOLID CODE</span><span>&mdash;</span>
+            <span>LIGHTWEIGHT</span><span>&mdash;</span>
+            <span>SOURCEFORGE</span><span>&mdash;</span>
+            <span>DIRECT BUILDS</span><span>&mdash;</span>
+            <span>SOLID CODE</span><span>&mdash;</span>
+            <span>LIGHTWEIGHT</span><span>&mdash;</span>
+            <span>SOURCEFORGE</span>
         </div>
     </div>
 
@@ -861,100 +735,94 @@
                     </div>
                 </div>
 
-                <!-- Scene 1: Roblox -->
-                <div class="scene scene-1 active" data-scene="0">
-                    <div class="scene-kicker">01 &mdash; ROBLOX EXPERIENCES</div>
-                    <h2>Games built to keep players hooked.</h2>
+                <div class="scene active" data-scene="0">
+                    <div class="scene-kicker">01 &mdash; ROBLOX GAMES</div>
+                    <h2>Scripts, UI, and game loops that hold up.</h2>
                     <p>
-                        Custom Luau scripting, clean UI/HUD design, and performance tuning so your Roblox experience runs smoothly on phones, laptops, and desktops alike.
+                        We put together Luau systems, clean HUDs, and playable group builds tuned so players aren't fighting frame drops.
                     </p>
                     <div class="chip-row">
-                        <span class="chip">Luau Systems</span>
-                        <span class="chip">Custom Interfaces</span>
-                        <span class="chip">Lag-Free Builds</span>
-                        <span class="chip">Group Releases</span>
+                        <span class="chip">Luau Scripting</span>
+                        <span class="chip">UI / HUD</span>
+                        <span class="chip">Group Builds</span>
                     </div>
                 </div>
 
-                <!-- Scene 2: Websites -->
-                <div class="scene scene-2" data-scene="1">
-                    <div class="scene-kicker">02 &mdash; WEBSITES FOR YOU</div>
-                    <h2>Sharp sites that load instantly.</h2>
+                <div class="scene" data-scene="1">
+                    <div class="scene-kicker">02 &mdash; WEBSITES</div>
+                    <h2>Pages that load fast on normal connections.</h2>
                     <p>
-                        Whether it's for your studio, project, or community — we hand-code responsive front-ends with live API hookups and scroll animations that actually feel alive.
+                        Straight HTML, CSS, and JS for studios, projects, and feedback forms — easy to host on GitHub Pages or a CDN.
                     </p>
                     <div class="chip-row">
-                        <span class="chip">Hand-Coded HTML/CSS/JS</span>
-                        <span class="chip">Mobile Ready</span>
-                        <span class="chip">API Integration</span>
-                        <span class="chip">GitHub + CDN</span>
+                        <span class="chip">Static &amp; CDN</span>
+                        <span class="chip">Mobile Layout</span>
+                        <span class="chip">API Hookups</span>
                     </div>
                 </div>
 
-                <!-- Scene 3: Apps & OS -->
-                <div class="scene scene-3" data-scene="2">
+                <div class="scene" data-scene="2">
                     <div class="scene-kicker">03 &mdash; APPS &amp; OS TOOLS</div>
-                    <h2>Useful software with zero filler.</h2>
+                    <h2>Small utilities without the bloat.</h2>
                     <p>
-                        From practical utility apps to debloated OS projects shared openly on SourceForge — we focus on keeping tools fast, simple, and free to use.
+                        Tools and debloated OS builds packaged openly on SourceForge for people who want something simple that actually runs.
                     </p>
                     <div class="chip-row">
-                        <span class="chip">Utility Apps</span>
-                        <span class="chip">OS Projects</span>
+                        <span class="chip">Desktop Tools</span>
+                        <span class="chip">OS Builds</span>
                         <span class="chip">SourceForge</span>
-                        <span class="chip">Open Source</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- WHY FUTURE ELECTRIC (Asymmetric Bento) -->
+    <!-- WHY US -->
     <section class="section">
-        <h2 class="section-heading">Why people build with us.</h2>
-        <p class="section-sub">Straightforward development. You bring the idea, we ship the working code.</p>
+        <h2 class="section-heading">How we work</h2>
+        <p class="section-sub">A few practical reasons people hand a project over to us.</p>
 
         <div class="bento">
-            <div class="b-card b-wide b-accent-blue reveal">
-                <h3>No cookie-cutter templates</h3>
-                <p>Every site, app, and game UI is put together from the ground up so it actually looks like your brand — not like a copy-pasted starter kit.</p>
+            <div class="b-card b-wide b-top-blue reveal">
+                <h3>Custom builds, not starter packs</h3>
+                <p>We wire layouts, menus, and scripts for the actual project in front of us instead of forcing everything into the same theme.</p>
             </div>
-            <div class="b-card b-narrow b-accent-lime reveal">
-                <h3>Tuned for real hardware</h3>
-                <p>We test on everyday phones and PCs so your users don't get stuck staring at loading bars or choppy frames.</p>
+            <div class="b-card b-narrow b-top-slate reveal">
+                <h3>Tested on everyday gear</h3>
+                <p>We check how pages and games behave on budget phones, integrated graphics, and older screens.</p>
             </div>
-            <div class="b-card b-third b-accent-cyan reveal">
-                <h3>Direct feedback loop</h3>
-                <p>Got a bug or feature idea? Hit our feedback form and it goes straight to the people writing the code.</p>
+            <div class="b-card b-third b-top-slate reveal">
+                <h3>Feedback goes straight in</h3>
+                <p>Use the feedback page to flag bugs or request changes without going through a ticket maze.</p>
             </div>
-            <div class="b-card b-third b-accent-pink reveal">
-                <h3>Active Roblox Group</h3>
-                <p>Test new builds early, track updates, and hang out with everyone inside Future Electric Studios.</p>
+            <div class="b-card b-third b-top-blue reveal">
+                <h3>Roblox group hub</h3>
+                <p>Playtests, member roles, and release notes all live together in one group.</p>
             </div>
-            <div class="b-card b-third b-accent-blue reveal">
-                <h3>Open Releases</h3>
-                <p>Public downloads and project files hosted cleanly on SourceForge for easy, direct access.</p>
+            <div class="b-card b-third b-top-slate reveal">
+                <h3>Direct downloads</h3>
+                <p>Project files and releases stay accessible on SourceForge.</p>
             </div>
         </div>
     </section>
 
     <!-- LIVE ROBLOX MEMBERS -->
-    <section class="section" style="padding-top: 20px;">
+    <section class="section" style="padding-top: 16px;">
         <div class="roster-wrap">
             <div>
-                <h2 class="section-heading" style="margin-bottom: 14px;">Our Live Roster</h2>
-                <p class="section-sub" style="margin-bottom: 28px;">
-                    Synced directly from our official Roblox group (ID: 34470356). Search members by display name or username below.
+                <h2 class="section-heading" style="margin-bottom: 12px;">Group Roster</h2>
+                <p class="section-sub" style="margin-bottom: 24px;">
+                    Pulled from Roblox group 34470356. Filter by display name or @username.
                 </p>
-                <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-blue">
+                <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-solid">
                     Join our RBLX Group
                 </a>
             </div>
 
             <div class="roblox-box">
                 <div class="roblox-top">
-                    <span style="color: var(--cyan); font-weight: 700;">● LIVE GROUP FEED</span>
-                    <span style="color: var(--muted);">ID: 34470356</span>
+                    <span style="color: #93c5fd; font-weight: 700;">GROUP 34470356</span>
+                    <span style="color: var(--muted);">LIVE</span>
                 </div>
                 <div class="roblox-search-pad">
                     <input type="text" id="roblox-search-input" class="roblox-search" placeholder="Search members by name...">
@@ -966,15 +834,15 @@
         </div>
     </section>
 
-    <!-- FOOTER (SourceForge Badge Kept Intact) -->
+    <!-- FOOTER (SourceForge badge kept intact) -->
     <footer>
         <div class="footer-inner">
             <div>
                 <div class="logo" style="font-size: 0.92rem;">
-                    <span class="logo-dot"></span>
+                    <span class="logo-mark"></span>
                     FUTURE ELECTRIC STUDIOS
                 </div>
-                <p class="footer-copy">© 2026 Future Electric Studios. All Rights Reserved.</p>
+                <p class="footer-copy">&copy; 2026 Future Electric Studios. All Rights Reserved.</p>
             </div>
             <div class="sf-root" data-id="4093581" data-badge="oss-users-love-us-black" style="width:142px">
                 <a href="https://sourceforge.net/projects/future-electric-studios/" target="_blank">Future Electric Studios</a>
@@ -982,7 +850,6 @@
         </div>
     </footer>
 
-    <!-- SourceForge Badge Script -->
     <script>
         (function () {
             var sc = document.createElement('script');
@@ -993,7 +860,6 @@
         })();
     </script>
 
-    <!-- VIDEO-STYLE SCROLL ANIMATION ENGINE -->
     <script>
         const progressBar = document.getElementById('scroll-progress');
         const bgLogo = document.getElementById('hero-bg-logo');
@@ -1011,30 +877,27 @@
             const docH = document.documentElement.scrollHeight - window.innerHeight;
             const pct = docH > 0 ? (y / docH) * 100 : 0;
 
-            // Progress bar
             if (progressBar) progressBar.style.width = `${pct}%`;
 
-            // Hero moving logo watermark & 3D tilt card
             if (bgLogo) {
-                const scale = 1 + y * 0.0008;
-                const shiftX = -y * 0.18;
+                const scale = 1 + y * 0.0007;
+                const shiftX = -y * 0.16;
                 bgLogo.style.transform = `translate(calc(-50% + ${shiftX}px), -50%) scale(${scale})`;
             }
+
             if (kineticCard) {
-                const rot = Math.min(18, y * 0.04);
-                const lift = -y * 0.08;
-                kineticCard.style.transform = `perspective(900px) translateY(${lift}px) rotateY(${-rot}deg) rotateX(${rot * 0.4}deg)`;
+                const rot = Math.min(14, y * 0.035);
+                const lift = -y * 0.06;
+                kineticCard.style.transform = `perspective(900px) translateY(${lift}px) rotateY(${-rot}deg) rotateX(${rot * 0.35}deg)`;
             }
 
-            // Opposing marquee scrubs
             if (marquee1) {
-                marquee1.style.transform = `rotate(-1.5deg) translate3d(${- (y * 0.25) % 520}px, 0, 0)`;
+                marquee1.style.transform = `rotate(-1deg) translate3d(${-(y * 0.24) % 520}px, 0, 0)`;
             }
             if (marquee2) {
-                marquee2.style.transform = `rotate(1.2deg) translate3d(${-400 + (y * 0.22) % 400}px, 0, 0)`;
+                marquee2.style.transform = `rotate(0.8deg) translate3d(${-400 + (y * 0.2) % 400}px, 0, 0)`;
             }
 
-            // Pinned video-scrub scene switcher
             if (videoZone && scenes.length === 3) {
                 const rect = videoZone.getBoundingClientRect();
                 const total = videoZone.offsetHeight - window.innerHeight;
@@ -1046,7 +909,6 @@
                 else if (ratio > 0.33) activeIdx = 1;
 
                 scenes.forEach((sc, i) => sc.classList.toggle('active', i === activeIdx));
-
                 if (sceneCounter) sceneCounter.textContent = `SCENE 0${activeIdx + 1} / 03`;
                 if (stageBarFill) stageBarFill.style.width = `${Math.max(10, Math.min(100, ratio * 100))}%`;
             }
@@ -1055,11 +917,10 @@
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
 
-        // Bento scroll reveals
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry, i) => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => entry.target.classList.add('visible'), i * 70);
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
                 }
             });
         }, { threshold: 0.15 });
@@ -1067,7 +928,6 @@
         document.querySelectorAll('.b-card').forEach(el => observer.observe(el));
     </script>
 
-    <!-- Live Roblox Members Fetch -->
     <script>
         let allMembers = [];
 
@@ -1119,7 +979,7 @@
 
             } catch (err) {
                 console.error(err);
-                listContainer.innerHTML = '<p class="list-status" style="color: #ff453a;">Unable to connect to Roblox group data.</p>';
+                listContainer.innerHTML = '<p class="list-status" style="color: #f87171;">Unable to connect to Roblox group data.</p>';
             }
         }
 
