@@ -6,18 +6,20 @@
     <title>Future Electric Studios</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #070708;
-            --surface: #101012;
-            --surface-2: #16161a;
-            --border: rgba(255, 255, 255, 0.09);
-            --border-strong: rgba(255, 255, 255, 0.18);
-            --accent: #0a84ff;
-            --accent-glow: rgba(10, 132, 255, 0.22);
-            --text: #f5f5f7;
-            --muted: #8a8a93;
+            --bg: #05060c;
+            --surface: #0d101d;
+            --surface-2: #14192d;
+            --border: rgba(255, 255, 255, 0.11);
+            --blue: #007aff;
+            --cyan: #00f0ff;
+            --violet: #7b2cbf;
+            --lime: #b8ff00;
+            --pink: #ff2e63;
+            --text: #f4f7ff;
+            --muted: #8f9bb3;
             --mono: 'JetBrains Mono', monospace;
         }
 
@@ -27,50 +29,94 @@
 
         html {
             scroll-behavior: smooth;
-            background-color: var(--bg);
+            background: var(--bg);
         }
 
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg);
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Subtle analog grain overlay so the dark theme feels tactile */
-        .grain {
+        /* Animated color orbs floating in the background */
+        .ambient-bg {
             position: fixed;
             inset: 0;
             pointer-events: none;
-            z-index: 9999;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            z-index: 0;
+            overflow: hidden;
         }
 
-        /* Scroll Progress Bar */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.28;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 520px;
+            height: 520px;
+            background: var(--blue);
+            top: -120px;
+            left: -100px;
+            animation: drift1 16s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 460px;
+            height: 460px;
+            background: var(--violet);
+            bottom: 10%;
+            right: -120px;
+            animation: drift2 19s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            width: 360px;
+            height: 360px;
+            background: var(--cyan);
+            top: 45%;
+            left: 35%;
+            opacity: 0.14;
+            animation: drift1 22s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes drift1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 60px) scale(1.12); }
+        }
+
+        @keyframes drift2 {
+            0% { transform: translate(0, 0) scale(1.05); }
+            100% { transform: translate(-90px, -50px) scale(0.95); }
+        }
+
+        /* Top Scroll Progress Bar */
         .scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
-            height: 2px;
+            height: 3px;
             width: 0%;
-            background: var(--accent);
-            z-index: 1100;
-            transition: width 0.05s linear;
+            background: linear-gradient(90deg, var(--blue), var(--cyan), var(--lime));
+            z-index: 1200;
+            box-shadow: 0 0 12px var(--cyan);
         }
 
-        /* Navbar — Kept exact logo & link structure */
+        /* Navbar — Kept exact logo font & links */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            height: 64px;
-            padding: 0 clamp(20px, 5vw, 60px);
-            background: rgba(7, 7, 8, 0.78);
+            height: 66px;
+            padding: 0 clamp(20px, 5vw, 56px);
+            background: rgba(5, 6, 12, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
@@ -87,7 +133,25 @@
             letter-spacing: 1px;
             color: var(--text);
             text-decoration: none;
-            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.25s ease;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--cyan);
+            border-radius: 2px;
+            display: inline-block;
+            box-shadow: 0 0 12px var(--cyan);
+            animation: spinSquare 6s linear infinite;
+        }
+
+        @keyframes spinSquare {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .nav-links {
@@ -99,428 +163,466 @@
         .nav-links a {
             color: var(--muted);
             text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 1.5px;
-            background: var(--accent);
-            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s, text-shadow 0.2s;
         }
 
         .nav-links a:hover {
-            color: var(--text);
+            color: var(--cyan);
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section (Cinematic Viewport) */
+        /* HERO SECTION */
         .hero {
             position: relative;
+            z-index: 2;
             min-height: 100vh;
-            padding: 120px clamp(20px, 6vw, 80px) 80px;
+            padding: 130px clamp(20px, 6vw, 80px) 70px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             overflow: hidden;
-            border-bottom: 1px solid var(--border);
         }
 
-        /* Subtle interactive background grid */
-        .hero-grid {
+        /* Giant moving watermark logo behind hero */
+        .hero-bg-logo {
             position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(circle at 50% 40%, black 20%, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at 50% 40%, black 20%, transparent 80%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .hero-spotlight {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 0;
-            top: 30%;
+            top: 50%;
             left: 50%;
-            transition: opacity 0.4s ease;
+            transform: translate(-50%, -50%);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(6rem, 20vw, 18rem);
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0, 240, 255, 0.14);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform;
         }
 
-        .hero-content {
+        .hero-layout {
             position: relative;
             z-index: 2;
-            max-width: 1200px;
-            margin: auto 0;
-            padding-top: 40px;
+            max-width: 1260px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 48px;
+            align-items: center;
         }
 
-        .hero-tag {
+        .badge-pill {
             display: inline-flex;
             align-items: center;
             gap: 10px;
             font-family: var(--mono);
-            font-size: 0.78rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--lime);
+            background: rgba(184, 255, 0, 0.08);
+            border: 1px solid rgba(184, 255, 0, 0.3);
+            padding: 6px 14px;
+            border-radius: 99px;
             margin-bottom: 24px;
-            opacity: 0;
-            transform: translateY(16px);
-            animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-        }
-
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #30d158;
-            box-shadow: 0 0 10px #30d158;
-            animation: pulse 2s infinite;
+            letter-spacing: 0.05em;
         }
 
         .hero h1 {
-            font-size: clamp(2.8rem, 8.2vw, 7.2rem);
+            font-size: clamp(2.8rem, 7vw, 6rem);
             font-weight: 900;
             line-height: 0.96;
             letter-spacing: -0.04em;
-            margin: 0 0 28px 0;
-            max-width: 1100px;
+            margin: 0 0 22px 0;
         }
 
-        .mask-line {
-            display: block;
-            overflow: hidden;
+        .grad-cyan {
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        .mask-inner {
-            display: block;
-            transform: translateY(105%);
-            animation: lineSlide 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        .grad-lime {
+            background: linear-gradient(90deg, var(--lime), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        .mask-line:nth-child(1) .mask-inner { animation-delay: 0.15s; }
-        .mask-line:nth-child(2) .mask-inner { animation-delay: 0.28s; }
-        .mask-line:nth-child(3) .mask-inner { animation-delay: 0.4s; }
-
-        .accent-text {
-            color: var(--accent);
-        }
-
-        .hero-bottom {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 24px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border);
-            opacity: 0;
-            transform: translateY(20px);
-            animation: heroIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-        }
-
-        .hero-sub {
-            max-width: 520px;
+        .hero p {
+            font-size: 1.12rem;
             color: var(--muted);
-            font-size: 1.05rem;
-            margin: 0;
+            max-width: 540px;
+            margin: 0 0 32px 0;
         }
 
-        .hero-actions {
+        .btn-row {
             display: flex;
-            gap: 12px;
             flex-wrap: wrap;
+            gap: 14px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 13px 26px;
-            border-radius: 6px;
-            font-size: 0.92rem;
-            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.94rem;
             text-decoration: none;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, border-color 0.2s;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
             cursor: pointer;
         }
 
-        .btn-primary {
-            background: var(--text);
-            color: #000;
+        .btn-blue {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(0, 122, 255, 0.35);
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            background: #e2e2e7;
+        .btn-blue:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 34px rgba(0, 240, 255, 0.45);
         }
 
-        .btn-ghost {
-            background: transparent;
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
             color: var(--text);
-            border: 1px solid var(--border-strong);
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
-        .btn-ghost:hover {
-            border-color: var(--text);
-            transform: translateY(-2px);
+        .btn-outline:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-3px);
         }
 
-        /* Scroll-linked Horizontal Marquee Band */
-        .marquee-band {
-            overflow: hidden;
-            border-bottom: 1px solid var(--border);
-            padding: 22px 0;
-            background: #0b0b0d;
-            user-select: none;
-        }
-
-        .marquee-track {
-            display: flex;
-            gap: 48px;
-            white-space: nowrap;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.1rem, 2.2vw, 1.7rem);
-            font-weight: 900;
-            letter-spacing: 0.04em;
-            color: rgba(255, 255, 255, 0.16);
+        /* 3D Moving Studio Emblem Card on the right of Hero */
+        .kinetic-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(20, 25, 45, 0.9), rgba(8, 10, 20, 0.95));
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 44px 32px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 122, 255, 0.1);
+            transform-style: preserve-3d;
             will-change: transform;
         }
 
-        .marquee-track span.lit {
+        .emblem-ring {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 24px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--blue), var(--violet), var(--cyan));
+            padding: 3px;
+            animation: floatCard 4.5s ease-in-out infinite;
+            box-shadow: 0 0 36px rgba(0, 240, 255, 0.35);
+        }
+
+        .emblem-inner {
+            width: 100%;
+            height: 100%;
+            background: #070912;
+            border-radius: 23px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.3rem;
+            color: var(--cyan);
+            letter-spacing: -2px;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        .kinetic-card .mini-label {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--lime);
+            letter-spacing: 0.1em;
+        }
+
+        .kinetic-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            margin: 8px 0 0 0;
+        }
+
+        /* DUAL ANGLED MARQUEE */
+        .marquee-wrap {
+            position: relative;
+            z-index: 3;
+            overflow: hidden;
+            padding: 30px 0;
+            margin: 20px 0 40px;
+        }
+
+        .marquee-strip {
+            display: flex;
+            gap: 44px;
+            white-space: nowrap;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+            padding: 14px 0;
+            will-change: transform;
+        }
+
+        .strip-1 {
+            background: var(--blue);
+            color: #fff;
+            transform: rotate(-1.5deg);
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.28);
+        }
+
+        .strip-2 {
+            background: var(--surface-2);
+            color: var(--lime);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            transform: rotate(1.2deg);
+            margin-top: 8px;
+        }
+
+        /* =========================================================
+           PINNED VIDEO-SCRUB SCROLL TIMELINE (300vh sticky scene)
+           ========================================================= */
+        .video-scroll-zone {
+            position: relative;
+            height: 300vh;
+            z-index: 2;
+        }
+
+        .video-sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 80px clamp(20px, 6vw, 80px) 40px;
+        }
+
+        .stage-frame {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: min(72vh, 580px);
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(11, 14, 26, 0.85);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Top scene indicator bar */
+        .stage-hud {
+            position: absolute;
+            top: 22px;
+            left: 28px;
+            right: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .stage-bar-track {
+            width: 160px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stage-bar-fill {
+            height: 100%;
+            width: 33%;
+            background: linear-gradient(90deg, var(--cyan), var(--lime));
+            transition: width 0.25s ease;
+        }
+
+        /* Individual Slides inside the pinned frame */
+        .scene {
+            position: absolute;
+            inset: 0;
+            padding: 86px clamp(24px, 5vw, 64px) 54px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(40px) scale(0.96);
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .scene.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .scene-1 { background: radial-gradient(circle at 85% 20%, rgba(0, 122, 255, 0.28), transparent 55%); }
+        .scene-2 { background: radial-gradient(circle at 85% 80%, rgba(184, 255, 0, 0.18), transparent 55%); }
+        .scene-3 { background: radial-gradient(circle at 20% 25%, rgba(255, 46, 99, 0.24), transparent 55%); }
+
+        .scene-kicker {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 14px;
+        }
+
+        .scene-1 .scene-kicker { color: var(--cyan); }
+        .scene-2 .scene-kicker { color: var(--lime); }
+        .scene-3 .scene-kicker { color: #ff6b93; }
+
+        .scene h2 {
+            font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+            font-weight: 900;
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            margin: 0 0 18px 0;
+            max-width: 780px;
+        }
+
+        .scene p {
+            font-size: 1.12rem;
+            color: #c5d0e6;
+            max-width: 600px;
+            margin: 0 0 28px 0;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text);
         }
 
-        /* Shared Section Wrapper */
+        /* WHY US — STAGGERED BENTO STRIP */
         .section {
-            max-width: 1280px;
+            position: relative;
+            z-index: 2;
+            max-width: 1240px;
             margin: 0 auto;
-            padding: clamp(70px, 10vw, 130px) clamp(20px, 5vw, 60px);
+            padding: clamp(70px, 10vw, 120px) clamp(20px, 5vw, 60px);
         }
 
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 60px;
-        }
-
-        .section-index {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            color: var(--accent);
-            letter-spacing: 0.1em;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
+        .section-heading {
             font-size: clamp(2rem, 4.5vw, 3.6rem);
             font-weight: 900;
             letter-spacing: -0.03em;
-            line-height: 1.05;
-            margin: 0;
+            margin: 0 0 14px 0;
         }
 
-        .section-note {
-            max-width: 400px;
+        .section-sub {
             color: var(--muted);
-            font-size: 0.96rem;
-            margin: 0;
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 0 48px 0;
         }
 
-        /* Sticky Split Story ("What We Build") */
-        .services-stack {
-            border-top: 1px solid var(--border);
-        }
-
-        .service-row {
+        .bento {
             display: grid;
-            grid-template-columns: 100px 1fr 1.2fr;
-            gap: 32px;
-            padding: 44px 0;
-            border-bottom: 1px solid var(--border);
-            align-items: start;
-            transition: background 0.3s ease, padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
         }
 
-        .service-row:hover {
-            background: rgba(255, 255, 255, 0.018);
-            padding-left: 16px;
-            padding-right: 16px;
-        }
-
-        .service-num {
-            font-family: var(--mono);
-            font-size: 0.9rem;
-            color: var(--muted);
-            padding-top: 6px;
-        }
-
-        .service-name {
-            font-size: clamp(1.6rem, 2.8vw, 2.3rem);
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            margin: 0;
-        }
-
-        .service-desc {
-            color: var(--muted);
-            font-size: 1rem;
-            margin: 0 0 18px 0;
-            max-width: 520px;
-        }
-
-        .service-points {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .service-points li {
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            color: #d1d1d6;
+        .b-card {
+            background: rgba(13, 16, 29, 0.85);
             border: 1px solid var(--border);
-            background: var(--surface);
-            padding: 5px 10px;
-            border-radius: 4px;
+            border-radius: 16px;
+            padding: 34px;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+            opacity: 0;
+            transform: translateY(36px);
         }
 
-        /* Cinematic Full-Width Scroll-Reveal Statement */
-        .statement-band {
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            background: var(--surface);
-            padding: clamp(80px, 12vw, 150px) clamp(20px, 6vw, 80px);
-            overflow: hidden;
+        .b-card.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .statement-inner {
-            max-width: 1120px;
-            margin: 0 auto;
+        .b-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--cyan);
         }
 
-        .big-quote {
-            font-size: clamp(1.9rem, 4.4vw, 3.8rem);
-            font-weight: 800;
-            line-height: 1.12;
-            letter-spacing: -0.03em;
-            margin: 0;
-            color: var(--text);
-        }
+        .b-wide { grid-column: span 7; }
+        .b-narrow { grid-column: span 5; }
+        .b-third { grid-column: span 4; }
 
-        .big-quote span {
-            color: rgba(255, 255, 255, 0.25);
-            transition: color 0.35s ease;
-        }
-
-        .big-quote span.on {
-            color: var(--text);
-        }
-
-        /* Process Timeline (Horizontal 3-Column Grid) */
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-        }
-
-        .process-step {
-            background: var(--bg);
-            padding: 40px 32px;
-            position: relative;
-        }
-
-        .step-label {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: var(--accent);
-            margin-bottom: 24px;
-            display: block;
-        }
-
-        .process-step h3 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin: 0 0 12px 0;
+        .b-card h3 {
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
             letter-spacing: -0.02em;
         }
 
-        .process-step p {
+        .b-card p {
             color: var(--muted);
-            font-size: 0.94rem;
             margin: 0;
+            font-size: 0.96rem;
         }
 
-        /* Studio Roster / Roblox Members Section */
-        .roster-grid {
+        .b-accent-blue { border-top: 3px solid var(--blue); }
+        .b-accent-lime { border-top: 3px solid var(--lime); }
+        .b-accent-pink { border-top: 3px solid var(--pink); }
+        .b-accent-cyan { border-top: 3px solid var(--cyan); }
+
+        /* ROBLOX LIVE ROSTER */
+        .roster-wrap {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
-            gap: 48px;
-            align-items: start;
-        }
-
-        .roster-info p {
-            color: var(--muted);
-            font-size: 1rem;
-            margin: 0 0 28px 0;
-            max-width: 440px;
-        }
-
-        .roblox-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .roblox-panel-top {
-            display: flex;
+            gap: 44px;
             align-items: center;
-            justify-content: space-between;
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--border);
-            background: var(--surface-2);
         }
 
-        .roblox-panel-title {
+        .roblox-box {
+            background: rgba(13, 16, 29, 0.92);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .roblox-top {
+            padding: 14px 18px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             font-family: var(--mono);
             font-size: 0.78rem;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .roblox-search-wrap {
+        .roblox-search-pad {
             padding: 14px 18px;
             border-bottom: 1px solid var(--border);
         }
@@ -528,9 +630,9 @@
         .roblox-search {
             width: 100%;
             padding: 11px 14px;
-            background: #0a0a0c;
+            border-radius: 8px;
             border: 1px solid var(--border);
-            border-radius: 6px;
+            background: #070912;
             color: var(--text);
             font-family: inherit;
             font-size: 0.9rem;
@@ -539,47 +641,39 @@
         }
 
         .roblox-search:focus {
-            border-color: var(--accent);
+            border-color: var(--cyan);
         }
 
         .roblox-list {
-            max-height: 290px;
+            max-height: 270px;
             overflow-y: auto;
             padding: 10px 14px;
         }
 
-        .roblox-list::-webkit-scrollbar {
-            width: 6px;
-        }
-        .roblox-list::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .roblox-list::-webkit-scrollbar-thumb {
-            background: #2c2c30;
-            border-radius: 6px;
-        }
+        .roblox-list::-webkit-scrollbar { width: 6px; }
+        .roblox-list::-webkit-scrollbar-thumb { background: #263052; border-radius: 8px; }
 
         .member-row {
             display: flex;
             align-items: center;
-            padding: 9px 10px;
-            border-radius: 6px;
+            padding: 8px 10px;
+            border-radius: 8px;
             margin-bottom: 4px;
             transition: background 0.18s;
         }
 
         .member-row:hover {
-            background: rgba(255, 255, 255, 0.045);
+            background: rgba(0, 240, 255, 0.08);
         }
 
         .member-avatar {
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: #222;
             margin-right: 12px;
+            border: 1px solid var(--cyan);
+            background: #1a2035;
             flex-shrink: 0;
-            border: 1px solid var(--border);
         }
 
         .member-info {
@@ -588,13 +682,12 @@
         }
 
         .member-name {
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.9rem;
             margin: 0;
-            color: var(--text);
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            white-space: nowrap;
         }
 
         .member-username {
@@ -602,21 +695,18 @@
             font-size: 0.72rem;
             color: var(--muted);
             margin: 2px 0 0 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
         }
 
         .member-rank {
             font-family: var(--mono);
             font-size: 0.7rem;
-            color: var(--accent);
-            border: 1px solid rgba(10, 132, 255, 0.35);
-            background: rgba(10, 132, 255, 0.08);
+            color: var(--lime);
+            background: rgba(184, 255, 0, 0.1);
+            border: 1px solid rgba(184, 255, 0, 0.35);
             padding: 3px 8px;
-            border-radius: 4px;
+            border-radius: 6px;
+            margin-left: 8px;
             white-space: nowrap;
-            margin-left: 10px;
         }
 
         .list-status {
@@ -624,121 +714,81 @@
             color: var(--muted);
             font-family: var(--mono);
             font-size: 0.8rem;
-            padding: 28px 0;
+            padding: 26px 0;
             margin: 0;
         }
 
-        /* Scroll Reveal Utility */
-        .reveal {
-            opacity: 0;
-            transform: translateY(36px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-delay-1 { transition-delay: 0.08s; }
-        .reveal-delay-2 { transition-delay: 0.16s; }
-        .reveal-delay-3 { transition-delay: 0.24s; }
-
-        /* Footer */
+        /* FOOTER */
         footer {
+            position: relative;
+            z-index: 2;
             border-top: 1px solid var(--border);
-            padding: 50px clamp(20px, 5vw, 60px);
-            background: #050506;
+            background: #04050a;
+            padding: 46px clamp(20px, 5vw, 60px);
         }
 
         .footer-inner {
-            max-width: 1280px;
+            max-width: 1240px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 24px;
-        }
-
-        .footer-left {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            gap: 20px;
         }
 
         .footer-copy {
-            color: #666;
+            color: #6c7794;
             font-size: 0.82rem;
-            margin: 0;
-        }
-
-        .sf-root {
-            transition: transform 0.25s ease;
-        }
-
-        .sf-root:hover {
-            transform: scale(1.04);
-        }
-
-        /* Keyframes */
-        @keyframes lineSlide {
-            to { transform: translateY(0); }
-        }
-
-        @keyframes heroIn {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+            margin: 6px 0 0 0;
         }
 
         /* Responsive */
-        @media (max-width: 900px) {
-            .service-row {
-                grid-template-columns: 1fr;
-                gap: 14px;
-                padding: 34px 0;
-            }
-            .process-grid {
+        @media (max-width: 920px) {
+            .hero-layout,
+            .roster-wrap {
                 grid-template-columns: 1fr;
             }
-            .roster-grid {
-                grid-template-columns: 1fr;
+            .b-wide, .b-narrow, .b-third {
+                grid-column: span 12;
+            }
+            .video-scroll-zone {
+                height: 240vh;
             }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 620px) {
             nav {
                 flex-direction: column;
                 height: auto;
-                padding: 14px 16px;
-                gap: 10px;
-            }
-            .nav-links {
-                gap: 18px;
+                padding: 12px 16px;
+                gap: 8px;
             }
             .hero {
-                padding-top: 130px;
+                padding-top: 120px;
             }
-            .footer-inner {
-                flex-direction: column;
-                align-items: flex-start;
+            .stage-frame {
+                height: 76vh;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="grain" aria-hidden="true"></div>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
     <div class="scroll-progress" id="scroll-progress"></div>
 
-    <!-- Kept exact top design & links -->
+    <!-- Navbar (Kept exact logo & links) -->
     <nav>
-        <a href="#" class="logo">FUTURE ELECTRIC STUDIOS</a>
+        <a href="#" class="logo">
+            <span class="logo-dot"></span>
+            FUTURE ELECTRIC STUDIOS
+        </a>
         <div class="nav-links">
             <a href="#">Games</a>
             <a href="/projects">Products</a>
@@ -747,178 +797,167 @@
     </nav>
 
     <!-- HERO -->
-    <header class="hero" id="hero">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-spotlight" id="spotlight" aria-hidden="true"></div>
+    <header class="hero">
+        <div class="hero-bg-logo" id="hero-bg-logo" aria-hidden="true">FES</div>
 
-        <div class="hero-content">
-            <div class="hero-tag">
-                <span class="live-dot"></span>
-                Independent Dev Studio &bull; Open for Projects
+        <div class="hero-layout">
+            <div>
+                <div class="badge-pill">⚡ APPS &bull; WEBSITES &bull; ROBLOX GAMES</div>
+                <h1>
+                    We build stuff<br>
+                    that <span class="grad-cyan">actually</span><br>
+                    <span class="grad-lime">hits hard.</span>
+                </h1>
+                <p>
+                    Future Electric Studios makes fast websites, custom apps, and playable Roblox games — built directly for you without heavy templates or slow bloat.
+                </p>
+                <div class="btn-row">
+                    <a href="/projects" class="btn btn-blue">Explore Projects</a>
+                    <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-outline">Join our RBLX Group</a>
+                </div>
             </div>
-            <h1>
-                <span class="mask-line"><span class="mask-inner">WE BUILD</span></span>
-                <span class="mask-line"><span class="mask-inner"><span class="accent-text">APPS, WEBSITES</span></span></span>
-                <span class="mask-line"><span class="mask-inner">&amp; ROBLOX GAMES.</span></span>
-            </h1>
-        </div>
 
-        <div class="hero-bottom">
-            <p class="hero-sub">
-                From fast web interfaces and custom desktop/mobile apps to full Roblox experiences — we write clean code, ship real products, and keep things lightweight.
-            </p>
-            <div class="hero-actions">
-                <a href="/projects" class="btn btn-primary">View Our Products</a>
-                <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-ghost">Join Roblox Group</a>
+            <!-- Scroll-tilting 3D Logo Card -->
+            <div class="kinetic-card" id="kinetic-card">
+                <div class="emblem-ring">
+                    <div class="emblem-inner">FES</div>
+                </div>
+                <span class="mini-label">SCROLL TO PLAY &darr;</span>
+                <h3>FUTURE ELECTRIC STUDIOS</h3>
             </div>
         </div>
     </header>
 
-    <!-- SCROLL-DRIVEN MARQUEE -->
-    <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track" id="marquee-track">
-            <span class="lit">ROBLOX GAMES</span>
-            <span>&mdash;</span>
-            <span>WEB DEVELOPMENT</span>
-            <span>&mdash;</span>
-            <span class="lit">CUSTOM APPS</span>
-            <span>&mdash;</span>
-            <span>OS TOOLS</span>
-            <span>&mdash;</span>
-            <span class="lit">ROBLOX GAMES</span>
-            <span>&mdash;</span>
-            <span>WEB DEVELOPMENT</span>
-            <span>&mdash;</span>
-            <span class="lit">CUSTOM APPS</span>
-            <span>&mdash;</span>
-            <span>OS TOOLS</span>
+    <!-- DUAL SCROLL-SCRUB MARQUEES -->
+    <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-strip strip-1" id="marquee-1">
+            <span>ROBLOX GAMES</span><span>★</span>
+            <span>CUSTOM WEBSITES</span><span>★</span>
+            <span>LIGHTWEIGHT APPS</span><span>★</span>
+            <span>OPEN SOURCE</span><span>★</span>
+            <span>ROBLOX GAMES</span><span>★</span>
+            <span>CUSTOM WEBSITES</span><span>★</span>
+            <span>LIGHTWEIGHT APPS</span>
+        </div>
+        <div class="marquee-strip strip-2" id="marquee-2">
+            <span>BUILT FOR SPEED</span><span>//</span>
+            <span>ZERO BLOAT</span><span>//</span>
+            <span>REAL CODE</span><span>//</span>
+            <span>SOURCEFORGE RELEASES</span><span>//</span>
+            <span>BUILT FOR SPEED</span><span>//</span>
+            <span>ZERO BLOAT</span><span>//</span>
+            <span>REAL CODE</span>
         </div>
     </div>
 
-    <!-- WHAT WE BUILD -->
-    <section class="section" id="services">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-index">01 / WHAT WE DO</span>
-                <h2 class="section-title">Built from scratch.<br>Made to actually run fast.</h2>
-            </div>
-            <p class="section-note">
-                We don't drop heavy templates or bloated code. Everything we build is tuned to run smoothly for real users on real hardware.
-            </p>
-        </div>
-
-        <div class="services-stack">
-            <div class="service-row reveal">
-                <div class="service-num">01</div>
-                <h3 class="service-name">Roblox Experiences</h3>
-                <div>
-                    <p class="service-desc">
-                        Interactive games, custom UI systems, scripting, and technical builds engineered for players and groups that want something that feels sharp.
-                    </p>
-                    <ul class="service-points">
-                        <li>Luau Scripting</li>
-                        <li>Custom UI / HUD</li>
-                        <li>Game Systems</li>
-                        <li>Optimization</li>
-                    </ul>
+    <!-- PINNED VIDEO-STYLE SCROLL TIMELINE -->
+    <section class="video-scroll-zone" id="video-zone">
+        <div class="video-sticky-stage">
+            <div class="stage-frame">
+                <div class="stage-hud">
+                    <span id="scene-counter">SCENE 01 / 03</span>
+                    <div class="stage-bar-track">
+                        <div class="stage-bar-fill" id="stage-bar-fill"></div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="service-row reveal reveal-delay-1">
-                <div class="service-num">02</div>
-                <h3 class="service-name">Websites for You</h3>
-                <div>
-                    <p class="service-desc">
-                        Fast, responsive sites for studios, creators, and small teams. Clean layouts that load fast on both desktop and mobile without clunky bloat.
+                <!-- Scene 1: Roblox -->
+                <div class="scene scene-1 active" data-scene="0">
+                    <div class="scene-kicker">01 &mdash; ROBLOX EXPERIENCES</div>
+                    <h2>Games built to keep players hooked.</h2>
+                    <p>
+                        Custom Luau scripting, clean UI/HUD design, and performance tuning so your Roblox experience runs smoothly on phones, laptops, and desktops alike.
                     </p>
-                    <ul class="service-points">
-                        <li>Custom Front-End</li>
-                        <li>Mobile-First</li>
-                        <li>API Integrations</li>
-                        <li>Static &amp; CDN Hosting</li>
-                    </ul>
+                    <div class="chip-row">
+                        <span class="chip">Luau Systems</span>
+                        <span class="chip">Custom Interfaces</span>
+                        <span class="chip">Lag-Free Builds</span>
+                        <span class="chip">Group Releases</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="service-row reveal reveal-delay-2">
-                <div class="service-num">03</div>
-                <h3 class="service-name">Apps &amp; Software</h3>
-                <div>
-                    <p class="service-desc">
-                        Practical utilities, developer tools, and open-source OS projects designed to stay lightweight and cut out the unnecessary extras.
+                <!-- Scene 2: Websites -->
+                <div class="scene scene-2" data-scene="1">
+                    <div class="scene-kicker">02 &mdash; WEBSITES FOR YOU</div>
+                    <h2>Sharp sites that load instantly.</h2>
+                    <p>
+                        Whether it's for your studio, project, or community — we hand-code responsive front-ends with live API hookups and scroll animations that actually feel alive.
                     </p>
-                    <ul class="service-points">
-                        <li>Utility Apps</li>
-                        <li>Open Source</li>
-                        <li>Debloated Builds</li>
-                        <li>SourceForge Releases</li>
-                    </ul>
+                    <div class="chip-row">
+                        <span class="chip">Hand-Coded HTML/CSS/JS</span>
+                        <span class="chip">Mobile Ready</span>
+                        <span class="chip">API Integration</span>
+                        <span class="chip">GitHub + CDN</span>
+                    </div>
+                </div>
+
+                <!-- Scene 3: Apps & OS -->
+                <div class="scene scene-3" data-scene="2">
+                    <div class="scene-kicker">03 &mdash; APPS &amp; OS TOOLS</div>
+                    <h2>Useful software with zero filler.</h2>
+                    <p>
+                        From practical utility apps to debloated OS projects shared openly on SourceForge — we focus on keeping tools fast, simple, and free to use.
+                    </p>
+                    <div class="chip-row">
+                        <span class="chip">Utility Apps</span>
+                        <span class="chip">OS Projects</span>
+                        <span class="chip">SourceForge</span>
+                        <span class="chip">Open Source</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SCROLL-ILLUMINATED STATEMENT -->
-    <section class="statement-band">
-        <div class="statement-inner">
-            <p class="big-quote" id="scroll-quote">
-                No agency fluff. No slow templates. Just a focused studio building websites, apps, and Roblox games that work the way you actually pictured them.
-            </p>
-        </div>
-    </section>
-
-    <!-- HOW WE WORK -->
+    <!-- WHY FUTURE ELECTRIC (Asymmetric Bento) -->
     <section class="section">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-index">02 / PROCESS</span>
-                <h2 class="section-title">How a project gets shipped</h2>
-            </div>
-        </div>
+        <h2 class="section-heading">Why people build with us.</h2>
+        <p class="section-sub">Straightforward development. You bring the idea, we ship the working code.</p>
 
-        <div class="process-grid">
-            <div class="process-step reveal">
-                <span class="step-label">STEP 01</span>
-                <h3>Scope it clearly</h3>
-                <p>You tell us what you need — a site, an app, or a Roblox game — and we map out the features cleanly before writing a line of code.</p>
+        <div class="bento">
+            <div class="b-card b-wide b-accent-blue reveal">
+                <h3>No cookie-cutter templates</h3>
+                <p>Every site, app, and game UI is put together from the ground up so it actually looks like your brand — not like a copy-pasted starter kit.</p>
             </div>
-            <div class="process-step reveal reveal-delay-1">
-                <span class="step-label">STEP 02</span>
-                <h3>Build &amp; test</h3>
-                <p>We prototype quickly, test across real screens and hardware, and tune performance so there's zero lag or broken mobile layouts.</p>
+            <div class="b-card b-narrow b-accent-lime reveal">
+                <h3>Tuned for real hardware</h3>
+                <p>We test on everyday phones and PCs so your users don't get stuck staring at loading bars or choppy frames.</p>
             </div>
-            <div class="process-step reveal reveal-delay-2">
-                <span class="step-label">STEP 03</span>
-                <h3>Launch &amp; support</h3>
-                <p>We push it live on reliable hosting or Roblox, share updates, and collect feedback through our portal to keep improving it.</p>
+            <div class="b-card b-third b-accent-cyan reveal">
+                <h3>Direct feedback loop</h3>
+                <p>Got a bug or feature idea? Hit our feedback form and it goes straight to the people writing the code.</p>
+            </div>
+            <div class="b-card b-third b-accent-pink reveal">
+                <h3>Active Roblox Group</h3>
+                <p>Test new builds early, track updates, and hang out with everyone inside Future Electric Studios.</p>
+            </div>
+            <div class="b-card b-third b-accent-blue reveal">
+                <h3>Open Releases</h3>
+                <p>Public downloads and project files hosted cleanly on SourceForge for easy, direct access.</p>
             </div>
         </div>
     </section>
 
-    <!-- LIVE ROBLOX COMMUNITY ROSTER -->
+    <!-- LIVE ROBLOX MEMBERS -->
     <section class="section" style="padding-top: 20px;">
-        <div class="roster-grid">
-            <div class="roster-info reveal">
-                <span class="section-index">03 / COMMUNITY</span>
-                <h2 class="section-title" style="margin-bottom: 18px;">Live Studio Roster</h2>
-                <p>
-                    Pulled straight from our official Roblox group. Search members below or hop in to follow upcoming builds, tests, and game releases.
+        <div class="roster-wrap">
+            <div>
+                <h2 class="section-heading" style="margin-bottom: 14px;">Our Live Roster</h2>
+                <p class="section-sub" style="margin-bottom: 28px;">
+                    Synced directly from our official Roblox group (ID: 34470356). Search members by display name or username below.
                 </p>
-                <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-primary">
+                <a href="https://www.roblox.com/communities/34470356/Future-Electric-Studios#!/about" class="btn btn-blue">
                     Join our RBLX Group
                 </a>
             </div>
 
-            <div class="roblox-panel reveal reveal-delay-1">
-                <div class="roblox-panel-top">
-                    <span class="roblox-panel-title">
-                        <span class="live-dot"></span>
-                        GROUP ID: 34470356
-                    </span>
-                    <span style="font-family: var(--mono); font-size: 0.72rem; color: var(--muted);">LIVE SYNC</span>
+            <div class="roblox-box">
+                <div class="roblox-top">
+                    <span style="color: var(--cyan); font-weight: 700;">● LIVE GROUP FEED</span>
+                    <span style="color: var(--muted);">ID: 34470356</span>
                 </div>
-                <div class="roblox-search-wrap">
-                    <input type="text" id="roblox-search-input" class="roblox-search" placeholder="Search members by name or @username...">
+                <div class="roblox-search-pad">
+                    <input type="text" id="roblox-search-input" class="roblox-search" placeholder="Search members by name...">
                 </div>
                 <div id="roblox-member-list" class="roblox-list">
                     <p class="list-status">Loading studio members...</p>
@@ -927,14 +966,16 @@
         </div>
     </section>
 
-    <!-- FOOTER (SourceForge badge kept intact) -->
+    <!-- FOOTER (SourceForge Badge Kept Intact) -->
     <footer>
         <div class="footer-inner">
-            <div class="footer-left">
-                <div class="logo" style="font-size: 0.9rem;">FUTURE ELECTRIC STUDIOS</div>
+            <div>
+                <div class="logo" style="font-size: 0.92rem;">
+                    <span class="logo-dot"></span>
+                    FUTURE ELECTRIC STUDIOS
+                </div>
                 <p class="footer-copy">© 2026 Future Electric Studios. All Rights Reserved.</p>
             </div>
-
             <div class="sf-root" data-id="4093581" data-badge="oss-users-love-us-black" style="width:142px">
                 <a href="https://sourceforge.net/projects/future-electric-studios/" target="_blank">Future Electric Studios</a>
             </div>
@@ -952,78 +993,81 @@
         })();
     </script>
 
-    <!-- Scroll Video-Style Animations & Interactions -->
+    <!-- VIDEO-STYLE SCROLL ANIMATION ENGINE -->
     <script>
-        // 1. Subtle mouse spotlight on Hero
-        const hero = document.getElementById('hero');
-        const spotlight = document.getElementById('spotlight');
-        if (hero && spotlight) {
-            hero.addEventListener('mousemove', (e) => {
-                const rect = hero.getBoundingClientRect();
-                spotlight.style.left = `${e.clientX - rect.left}px`;
-                spotlight.style.top = `${e.clientY - rect.top}px`;
-            });
-        }
-
-        // 2. Split quote text into words for scroll-linked illumination
-        const quoteEl = document.getElementById('scroll-quote');
-        let quoteWords = [];
-        if (quoteEl) {
-            const words = quoteEl.textContent.trim().split(/\s+/);
-            quoteEl.innerHTML = words.map(w => `<span>${w}</span>`).join(' ');
-            quoteWords = Array.from(quoteEl.querySelectorAll('span'));
-        }
-
-        // 3. Scroll progress bar + Marquee shift + Quote illumination
         const progressBar = document.getElementById('scroll-progress');
-        const marqueeTrack = document.getElementById('marquee-track');
+        const bgLogo = document.getElementById('hero-bg-logo');
+        const kineticCard = document.getElementById('kinetic-card');
+        const marquee1 = document.getElementById('marquee-1');
+        const marquee2 = document.getElementById('marquee-2');
 
-        function onScroll() {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const videoZone = document.getElementById('video-zone');
+        const scenes = document.querySelectorAll('.scene');
+        const sceneCounter = document.getElementById('scene-counter');
+        const stageBarFill = document.getElementById('stage-bar-fill');
 
-            if (progressBar) {
-                progressBar.style.width = `${progress}%`;
+        function handleScroll() {
+            const y = window.scrollY;
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docH > 0 ? (y / docH) * 100 : 0;
+
+            // Progress bar
+            if (progressBar) progressBar.style.width = `${pct}%`;
+
+            // Hero moving logo watermark & 3D tilt card
+            if (bgLogo) {
+                const scale = 1 + y * 0.0008;
+                const shiftX = -y * 0.18;
+                bgLogo.style.transform = `translate(calc(-50% + ${shiftX}px), -50%) scale(${scale})`;
+            }
+            if (kineticCard) {
+                const rot = Math.min(18, y * 0.04);
+                const lift = -y * 0.08;
+                kineticCard.style.transform = `perspective(900px) translateY(${lift}px) rotateY(${-rot}deg) rotateX(${rot * 0.4}deg)`;
             }
 
-            // Video-style horizontal scrub on marquee
-            if (marqueeTrack) {
-                const offset = - (scrollTop * 0.28) % 600;
-                marqueeTrack.style.transform = `translate3d(${offset}px, 0, 0)`;
+            // Opposing marquee scrubs
+            if (marquee1) {
+                marquee1.style.transform = `rotate(-1.5deg) translate3d(${- (y * 0.25) % 520}px, 0, 0)`;
+            }
+            if (marquee2) {
+                marquee2.style.transform = `rotate(1.2deg) translate3d(${-400 + (y * 0.22) % 400}px, 0, 0)`;
             }
 
-            // Word-by-word highlight as the statement scrolls through viewport
-            if (quoteEl && quoteWords.length > 0) {
-                const rect = quoteEl.getBoundingClientRect();
-                const viewH = window.innerHeight;
-                const start = viewH * 0.85;
-                const end = viewH * 0.25;
-                const ratio = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-                const litCount = Math.floor(ratio * quoteWords.length);
+            // Pinned video-scrub scene switcher
+            if (videoZone && scenes.length === 3) {
+                const rect = videoZone.getBoundingClientRect();
+                const total = videoZone.offsetHeight - window.innerHeight;
+                const scrolled = Math.min(Math.max(-rect.top, 0), total);
+                const ratio = total > 0 ? scrolled / total : 0;
 
-                quoteWords.forEach((span, idx) => {
-                    span.classList.toggle('on', idx < litCount);
-                });
+                let activeIdx = 0;
+                if (ratio > 0.66) activeIdx = 2;
+                else if (ratio > 0.33) activeIdx = 1;
+
+                scenes.forEach((sc, i) => sc.classList.toggle('active', i === activeIdx));
+
+                if (sceneCounter) sceneCounter.textContent = `SCENE 0${activeIdx + 1} / 03`;
+                if (stageBarFill) stageBarFill.style.width = `${Math.max(10, Math.min(100, ratio * 100))}%`;
             }
         }
 
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
 
-        // 4. Intersection Observer for staggered section reveals
+        // Bento scroll reveals
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry, i) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+                    setTimeout(() => entry.target.classList.add('visible'), i * 70);
                 }
             });
-        }, { threshold: 0.14 });
+        }, { threshold: 0.15 });
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.b-card').forEach(el => observer.observe(el));
     </script>
 
-    <!-- Live Roblox Members Fetch (Kept intact from your original code) -->
+    <!-- Live Roblox Members Fetch -->
     <script>
         let allMembers = [];
 
