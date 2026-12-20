@@ -10,6 +10,10 @@
     <style>
         :root {
             --bg: #0c0d10;
+            --forest: #143624;
+            --forest-dark: #0c2217;
+            --orange-deep: #7c3618;
+            --blue-deep: #0f2447;
             --surface: #14161b;
             --surface-2: #1b1e25;
             --border: #272b35;
@@ -26,14 +30,22 @@
 
         html {
             scroll-behavior: smooth;
-            background: var(--bg);
+            background: var(--forest-dark);
         }
 
         body {
             margin: 0;
             padding: 0;
             font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
+            background: linear-gradient(
+                180deg,
+                var(--forest) 0%,
+                var(--forest-dark) 46%,
+                #1a2338 56%,
+                var(--blue-deep) 74%,
+                #26243a 86%,
+                var(--orange-deep) 100%
+            );
             color: var(--text);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -132,7 +144,7 @@
             font-weight: 900;
             font-size: clamp(6rem, 19vw, 17rem);
             color: transparent;
-            -webkit-text-stroke: 1px #1d212b;
+            -webkit-text-stroke: 1px rgba(238, 240, 244, 0.08);
             white-space: nowrap;
             pointer-events: none;
             z-index: 0;
@@ -607,7 +619,7 @@
             position: relative;
             z-index: 2;
             border-top: 1px solid var(--border);
-            background: #090a0d;
+            background: rgba(9, 10, 13, 0.78);
             padding: 44px clamp(20px, 5vw, 60px);
         }
 
@@ -622,7 +634,7 @@
         }
 
         .footer-copy {
-            color: #6b7280;
+            color: #9ca3af;
             font-size: 0.82rem;
             margin: 6px 0 0 0;
         }
